@@ -12,9 +12,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 
-# =============================================================================
-# STYLE  <- all cosmetic parameters in one place
-# =============================================================================
+
 STYLE = dict(
     # figure size
     fig_w        = 7.0,
@@ -48,7 +46,7 @@ STYLE = dict(
 
 
 # =============================================================================
-# CONFIG  <- all hyper-parameters
+# All hyper-parameters
 # =============================================================================
 CFG = dict(
     # ── problem dimensions ───────────────────────────────────────────────────
@@ -157,7 +155,7 @@ def solve_head(B, X, Y):
 
 
 # =============================================================================
-# BYZANTINE ATTACK  —  reverse-gradient (sign-flip)
+# ATTACK (sign-flip)
 # =============================================================================
 
 def byz_msgs(honest_grads_flat):
