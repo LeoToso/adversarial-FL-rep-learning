@@ -1,28 +1,5 @@
 """
 Ablation Study: Baseline vs Linear Representation Learning FL
-=============================================================================
-
-TWO FIGURES, x-axis = T (iterations), multiple curves = different tau values:
-
-  Figure 1 (baseline):      curves should be FLAT — baseline floor eps_theta
-                             is independent of both T and tau.
-
-  Figure 2 (rep-learning):  curves should DECAY with T, and the larger tau
-                             the LOWER the floor they converge to — because
-                             the dominant residual term is sigma_v^2*(dx*dy)/tau.
-
-DESIGN (matching the paper):
-  - theta_i* = h_i* @ B*  for both algorithms (same underlying problem).
-  - For each (tau, seed): run ONE trajectory of length T_max.
-    Both algorithms share the same random problem instance per (tau, seed).
-  - Read the final iterate at each checkpoint T in T_vals -> monotone in T.
-  - Step size: eta = eta_0 / sqrt(T_max)  fixed for all checkpoints.
-  - Fresh tau i.i.d. samples every iteration (true SGD).
-  - Byzantine clients inject sign-flipped messages; no momentum state for them.
-  - B kept orthonormal via QR retraction: B^(t+1) = qf(B^(t) - eta * F^(t)).
-  - Recovery for rep-learning at (h^(t+1), B^(t)) before B update.
-
-CUSTOMISATION: edit STYLE and CFG at the top. No other changes needed.
 """
 
 import numpy as np
